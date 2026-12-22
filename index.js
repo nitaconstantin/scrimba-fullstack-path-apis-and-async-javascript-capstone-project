@@ -22,3 +22,20 @@ fetch('https://api.coingecko.com/api/v3/coins/dogecoin')
         document.getElementById('low-24').innerHTML = `👇 $${data.market_data.low_24h.usd}`
     })
     .catch(err => console.log(err))
+
+
+const getCurrentHour = () =>{
+    
+
+}  
+
+setInterval(()=>{
+    const date = new Date();
+    const fullHour = date.toLocaleTimeString('ro-RO', {
+        hour: 'numeric',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12:true
+    }).toUpperCase();
+    document.querySelector('.time').textContent = fullHour
+})
