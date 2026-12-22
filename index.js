@@ -15,3 +15,13 @@
  * Instructions for this were found on CSS Tricks: 
  * https://css-tricks.com/perfect-full-page-background-image/#awesome-easy-progressive-css3-way)
  */
+
+async function getBackgroundImage(){
+    const response = await fetch(`https://apis.scrimba.com/unsplash/photos/random?orientation=landscape&query=nature`)
+    const data = await response.json();
+    const backgroundImage = data.urls.regular
+    console.log(backgroundImage);
+    document.querySelector('body').style.backgroundImage = `url("${backgroundImage}")`
+}   
+
+window.addEventListener('load', getBackgroundImage);
