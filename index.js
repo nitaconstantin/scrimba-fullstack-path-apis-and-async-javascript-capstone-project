@@ -25,11 +25,6 @@ fetch('https://api.coingecko.com/api/v3/coins/dogecoin')
 
 
 const getCurrentHour = () =>{
-    
-
-}  
-
-setInterval(()=>{
     const date = new Date();
     const fullHour = date.toLocaleTimeString('ro-RO', {
         hour: 'numeric',
@@ -38,4 +33,35 @@ setInterval(()=>{
         hour12:true
     }).toUpperCase();
     document.querySelector('.time').textContent = fullHour
+
+}  
+
+setInterval(getCurrentHour, 1000)
+
+/**
+ * Challenge: Get the user's current weather for their area and 
+ * log it to the console
+ * 
+ * BaseURL: https://apis.scrimba.com/openweathermap/data/2.5/weather
+ * Queries to include: 
+ *     - lat (latitude)
+ *     - lon (longitude)
+ *     - units (imperial or metric)
+ */
+let long;
+let lat; 
+navigator.geolocation.getCurrentPosition(position => {
+    
+    lat =position.coords.latitude
+    long = position.coords.longitude
+
+    fetch(`https://apis.scrimba.com/openweathermap/data/2.5/weather?lat=${lat}&lon=${long}&units=imperial`)
+        .then(res =>{
+            if(!res.ok){
+                throw Error('Something went wrong');
+            }
+            return res.json()
+        })
+        .then(data => console.log(data))
+        .catch(err => console.error(err))
 })
