@@ -19,7 +19,7 @@
 async function getBackgroundImage(){
     const response = await fetch(`https://apis.scrimba.com/unsplash/photos/random?orientation=landscape&query=nature`)
     const data = await response.json();
-    const backgroundImage = data.urls.regular
+    const backgroundImage = data.urls.full
     console.log(backgroundImage);
     document.querySelector('body').style.backgroundImage = `url("${backgroundImage}")`
 }   
