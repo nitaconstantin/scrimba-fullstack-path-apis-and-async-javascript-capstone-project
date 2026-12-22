@@ -9,4 +9,15 @@ body {
     -moz-background-size: cover;
     -o-background-size: cover;
     background-size: cover;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    text-shadow: 1px 1px 2px #474747;
+}
+
+#author{
+    font-size: .8rem;
+    position: absolute;
+    bottom: .5rem;
+    left: .5rem;
+
 }
