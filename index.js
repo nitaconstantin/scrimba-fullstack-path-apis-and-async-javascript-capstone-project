@@ -16,5 +16,9 @@ fetch('https://api.coingecko.com/api/v3/coins/dogecoin')
         console.log(data);
         document.getElementById('crypto-img').innerHTML = `<img src="${data.image.small}"/>`
         document.getElementById('crypto-name').textContent = data.name
+
+        document.getElementById('current-price'). innerHTML = `🎯 $${data.market_data.current_price.usd}`
+        document.getElementById('high-24').innerHTML = `👆 $${data.market_data.high_24h.usd}`
+        document.getElementById('low-24').innerHTML = `👇 $${data.market_data.low_24h.usd}`
     })
     .catch(err => console.log(err))
