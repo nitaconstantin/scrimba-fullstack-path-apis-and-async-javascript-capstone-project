@@ -52,3 +52,28 @@ h1.time {
     row-gap: .25rem;
 
 }
+
+#weather-wrapper{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: column;
+    
+}
+
+#weather-icon-temp{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#weather-temperature{
+    font-size: 2rem;
+    font-weight: bold
+}
+
+#weather-location{
+    font-weight: bold;
+    text-transform: uppercase;
+    align-self: flex-end
+}

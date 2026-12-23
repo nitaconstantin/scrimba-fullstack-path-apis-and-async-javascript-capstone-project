@@ -50,12 +50,15 @@ setInterval(getCurrentHour, 1000)
  */
 let long;
 let lat; 
+
 navigator.geolocation.getCurrentPosition(position => {
     
     lat =position.coords.latitude
     long = position.coords.longitude
 
+     
     fetch(`https://apis.scrimba.com/openweathermap/data/2.5/weather?lat=${lat}&lon=${long}&units=imperial`)
+       
         .then(res =>{
             if(!res.ok){
                 throw Error('Something went wrong');
@@ -66,13 +69,13 @@ navigator.geolocation.getCurrentPosition(position => {
             const icon = data.weather[0].icon;
             console.log(icon);
             const iconUrl = `http://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
-            document.getElementById('weather-icon').innerHTML = `
+            const celsiusDegree = Math.round((data.main.temp -32) / 1.8); 
+            document.getElementById('wheater-icon').innerHTML = `
                 <img src="${iconUrl}"/>
-                <div>
-                    <span>${data.name}</span>
-                    <span>${Math.round(data.main.temp)}&deg;</span>
-                </div>
-            ` 
+               
+            `
+            document.getElementById('weather-location').textContent = data.name 
+            document.getElementById('weather-temperature').innerHTML = `${celsiusDegree}&deg;C`
         })
         .catch(err => console.error(err))
 })
