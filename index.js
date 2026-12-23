@@ -62,6 +62,13 @@ navigator.geolocation.getCurrentPosition(position => {
             }
             return res.json()
         })
-        .then(data => console.log(data))
+        .then(data =>{
+            const icon = data.weather[0].icon;
+            console.log(icon);
+            const iconUrl = `http://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
+            document.getElementById('weather-icon').innerHTML = `
+                <img src="${iconUrl}"/>
+            ` 
+        })
         .catch(err => console.error(err))
 })
