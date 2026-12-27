@@ -23,7 +23,10 @@ fetch('https://api.coingecko.com/api/v3/coins/dogecoin')
     })
     .catch(err => console.log(err))
 
-
+let isLoadingHour = true
+if(isLoadingHour){
+        document.querySelector('.time').textContent = "Loading"
+    }
 const getCurrentHour = () =>{
     const date = new Date();
     const fullHour = date.toLocaleTimeString('ro-RO', {
@@ -32,9 +35,13 @@ const getCurrentHour = () =>{
         second: '2-digit',
         hour12:true
     }).toUpperCase();
+   
+    isLoading = false;
     document.querySelector('.time').textContent = fullHour
+    }
+    
 
-}  
+ 
 
 setInterval(getCurrentHour, 1000)
 
@@ -50,7 +57,11 @@ setInterval(getCurrentHour, 1000)
  */
 let long;
 let lat; 
+let isLoadingWeather = true;
 
+if(isLoadingWeather){
+    document.getElementById('weather-data').style.display = 'none;'
+}
 navigator.geolocation.getCurrentPosition(position => {
     
     lat =position.coords.latitude
@@ -63,14 +74,17 @@ navigator.geolocation.getCurrentPosition(position => {
             if(!res.ok){
                 throw Error('Something went wrong');
             }
+            isLoadingWeather = false;
             return res.json()
         })
         .then(data =>{
+            isLoadingWeather = false;
+            document.getElementById('weather-loading').style.display = 'none';
             const icon = data.weather[0].icon;
             console.log(icon);
             const iconUrl = `http://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
             const celsiusDegree = Math.round((data.main.temp -32) / 1.8); 
-            document.getElementById('wheater-icon').innerHTML = `
+            document.getElementById('weather-icon').innerHTML = `
                 <img src="${iconUrl}"/>
                
             `
@@ -78,4 +92,7 @@ navigator.geolocation.getCurrentPosition(position => {
             document.getElementById('weather-temperature').innerHTML = `${celsiusDegree}&deg;C`
         })
         .catch(err => console.error(err))
+        .finally(()=> {
+            isLoadingWeather = false;
+        })
 })
